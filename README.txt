@@ -1,64 +1,45 @@
-MY NOTES - publish as a free app
-================================
+DAILY TASK NOTES - put it online (free, GitHub Pages)
+=====================================================
+Your link: https://thatssameersingh.github.io/Daily-Task-Notes/
 
-FILES
-  index.html               the app (everything is inside this one file)
-  manifest.webmanifest     makes it installable
-  sw.js                    lets it open offline
+FILES (upload ALL of them, with index.html at the top level of the repo)
+  index.html               the whole app (fonts and icons are inside it)
+  manifest.webmanifest     lets people install it
+  sw.js                    lets it open with no internet
   icon-192.png, icon-512.png, apple-touch-icon.png
-  reviews-apps-script.gs   collects reviews into a Google Sheet (optional)
+  reviews-apps-script.gs   optional: collects reviews in a Google Sheet
 
-1) PUBLISH FREE (pick one, about 2 minutes)
-  A. Netlify Drop - easiest: go to app.netlify.com/drop, drag the whole
-     "my-notes-app" folder onto the page. You get a public https link.
-  B. GitHub Pages: create a public repo, upload all files, then
-     Settings > Pages > Deploy from branch > main.
-  C. Cloudflare Pages: Create project > Direct Upload > upload the folder.
+1) PUBLISH
+  Repo "Daily-Task-Notes" (public) > Add file > Upload files > drag all files >
+  Commit. Then Settings > Pages > Deploy from a branch > main / (root).
+  Wait a minute, then open the link above.
 
-  Share that link. On a phone: Android Chrome shows "Install app";
-  iPhone Safari: Share > Add to Home Screen.
+2) WORKS OFFLINE
+  The first visit needs internet. After that the app opens with no connection.
+  Nothing is loaded from other websites: fonts and icons are inside index.html.
+  The only time the app talks to the internet is when someone sends a review
+  (if you turn reviews on) or opens a link such as LinkedIn or WhatsApp.
 
-2) COLLECT REVIEWS FREE (Google Sheet, no server)
-  a. Create a new Google Sheet. In row 1 type:
-     Time | Rating | Comment | Tasks | Done | Device
-  b. Extensions > Apps Script. Delete the sample code, paste in
-     reviews-apps-script.gs, click Save.
-  c. Deploy > New deployment > type "Web app".
-     Execute as: Me.  Who has access: Anyone.  Click Deploy, allow access.
-  d. Copy the Web app URL (starts with https://script.google.com/...).
-  e. Open index.html in any text editor, find the line
-         const REVIEW_URL='';
-     and paste the URL between the quotes. Save and re-upload index.html.
+3) UPDATING LATER
+  Upload the new index.html. Also change the version in sw.js
+  (daily-task-notes-v1 -> daily-task-notes-v2), otherwise people keep the old
+  copy until their browser refreshes its cache.
 
-  Reviews then appear as new rows in your sheet. Only the star rating, the
-  optional comment, and two counts (tasks, finished tasks) are sent. Never
-  the task text.
-  The app asks once after a person finishes their first task, once more
-  after 5 finished tasks and a week if they skipped, and never again after
-  they send a review. A "Rate this app" link is always in View tasks.
-  If you change the Apps Script later, redeploy: Deploy > Manage deployments
-  > Edit > New version.
+4) REVIEWS (optional, free)
+  a. New Google Sheet. Row 1: Time | Rating | Comment | Tasks | Done | Device
+  b. Extensions > Apps Script. Paste reviews-apps-script.gs, Save.
+  c. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+  d. Copy the Web app URL and paste it in index.html:  const REVIEW_URL='';
+  Only stars, an optional comment and two counts are sent. Never task text.
+  Asked once after a person finishes their first task, once more after 5
+  finished tasks and a week if skipped, never after they send a review.
 
-3) YOUR DETAILS
-  Open index.html and find the block that starts with:  const DEV={
-  - name, LinkedIn and email are already filled in.
-  - WhatsApp: wa.me links need a PHONE NUMBER, not a username. Put your number
-    with country code and digits only, e.g. whatsapp:'919876543210'.
-    Until you do, the WhatsApp row stays hidden.
-
-3b) SHARING
-  Settings > Share this app opens the phone's share sheet with your app link.
-  By default it uses the address the app is opened from. To force a specific
-  link, set  const APP_URL='https://your-link';  in index.html.
-  After someone sends a review, a "Share with a friend" button appears.
-
-4) SYNC BETWEEN DEVICES
-  Settings > Sync to another device. "Send as a file" opens the phone share
-  sheet (WhatsApp, AirDrop, Nearby Share, email). "Show QR code" works for
-  roughly 25 tasks, because a QR code can only hold a few KB. On the other
-  device, scanning opens the app and offers Merge or Replace.
+5) YOUR DETAILS (index.html, the DEV block)
+  Name, LinkedIn, email and WhatsApp username (ThatsSameerSingh) are set.
+  WhatsApp username links need the other person to have a WhatsApp version
+  that supports usernames. If a link does not open a chat, put your phone
+  number there instead, digits only with country code, e.g. '91XXXXXXXXXX'.
 
 NOTE ON DATA
-  Tasks are stored in each person's own browser (localStorage). There is no
-  server, so nothing is uploaded. Use Backup & restore (.json / .txt file)
-  to move tasks between devices.
+  Tasks live in each person's own browser storage. There is no server.
+  Backup & restore (.json or .txt file) is how people move or save them.

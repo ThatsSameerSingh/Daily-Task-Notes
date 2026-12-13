@@ -1,7 +1,7 @@
 {
-  "name": "My Notes",
-  "short_name": "My Notes",
-  "description": "A simple, private todo notes app. Everything is saved on your device.",
+  "name": "Daily Task Notes",
+  "short_name": "Task Notes",
+  "description": "A simple, private to-do app. Everything is saved on your device and it works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,23 +9,8 @@
   "background_color": "#0e0e10",
   "theme_color": "#0e0e10",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
