@@ -378,7 +378,7 @@ const DEV={name:'Sameer Singh',linkedin:'https://www.linkedin.com/in/ThatsSameer
   whatsapp:'ThatsSameerSingh' /* WhatsApp username, or a phone number with country code (digits only). Leave '' to hide the row */};
 
 /* ---- REVIEWS (free, no backend): paste your Google Apps Script web-app URL here. Leave '' to switch reviews off. ---- */
-const REVIEW_URL='https://script.google.com/macros/s/AKfycbyAewKAx1VmvXuv3lD8aTvpYKhONfpYNq92x-kS2KXpuvHH2_4b66iGMZkLWQLr2Pcp/exec';
+const REVIEW_URL='';
 
 /* ---- SHARE: your published app link. Leave '' to use the address the app is opened from. ---- */
 const APP_URL='https://thatssameersingh.github.io/Daily-Task-Notes/';
@@ -790,6 +790,28 @@ function applyImport(replace){
 }
 $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   f.text().then(preview).catch(()=>toast('Couldn’t read that file',null))};
+
+/* ---------- share this app ---------- */
+const appUrl=()=>APP_URL||(window.top===window&&location.protocol.startsWith('http')?location.origin+location.pathname:'');
+async function shareApp(){
+  const url=appUrl();
+  if(!url){toast('Publish the app first, then sharing works',null);return}
+  if(navigator.share){try{await navigator.share({title:'Daily Task Notes',text:SHARE_TEXT,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const msg=SHARE_TEXT+' '+url;
+  openSheet(`<h2>Share Daily Task Notes</h2><p>Send it to a friend. It’s free and there’s nothing to sign up for.</p>
+  <div class="crow"><span class="mi">${ic('share')}</span><div class="ct"><div class="mono" style="color:var(--sec)">App link</div><div class="cv">${esc(url.replace(/^https?:\/\//,''))}</div></div>
+    <button class="ib" data-copy="${esc(url)}" aria-label="Copy link">${ic('copy')}</button></div>
+  <a class="btn full" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('whatsapp')} Share on WhatsApp</a>
+  <a class="btn full" href="mailto:?subject=${encodeURIComponent('Try Daily Task Notes')}&body=${encodeURIComponent(msg)}">${ic('mail')} Share by email</a>
+  <button class="btn full" id="sh-x" style="margin-top:20px">Close</button>`);
+  $('#sheet').onclick=e=>{const c=e.target.closest('[data-copy]');if(c){copyText(c.dataset.copy);return}if(e.target.id==='sh-x')closeSheet()};
+}
+function openThanks(){
+  openSheet(`<h2>Thank you!</h2><p>Your feedback really helps. Know someone who’d like Daily Task Notes?</p>
+  <button class="btn ink full" id="th-share">${ic('share')} Share with a friend</button>
+  <button class="btn full" id="th-x">Close</button>`);
+  $('#sheet').onclick=e=>{const id=(e.target.closest('button')||{}).id;if(id==='th-share')shareApp();else if(id==='th-x')closeSheet()};
+}
 
 /* ---------- first-time guide ---------- */
 $('#tut-ok').onclick=()=>{M.tut=true;saveM();$('#tut').classList.add('hide')};

@@ -1,5 +1,5 @@
 /* Daily Task Notes: offline support. Change the version number below every time you update the app. */
-const V = 'daily-task-notes-v1';
+const V = 'daily-task-notes-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -10,11 +10,20 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  /* the page itself: always try the newest copy first, fall back to the saved one when offline */
+  if (r.mode === 'navigate') {
+    e.respondWith(fetch(r).then(res => {
+      const cp = res.clone(); caches.open(V).then(c => c.put('index.html', cp));
+      return res;
+    }).catch(() => caches.match('index.html')));
+    return;
+  }
+  /* everything else: saved copy first, refreshed in the background */
   e.respondWith(caches.match(r).then(hit => {
     const net = fetch(r).then(res => {
       if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
       return res;
-    }).catch(() => hit || caches.match('index.html'));
+    }).catch(() => hit);
     return hit || net;
   }));
 });

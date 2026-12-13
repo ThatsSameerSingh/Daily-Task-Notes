@@ -22,7 +22,7 @@ FILES (upload ALL of them, with index.html at the top level of the repo)
 
 3) UPDATING LATER
   Upload the new index.html. Also change the version in sw.js
-  (daily-task-notes-v1 -> daily-task-notes-v2), otherwise people keep the old
+  (daily-task-notes-v2 -> daily-task-notes-v3), otherwise people keep the old
   copy until their browser refreshes its cache.
 
 4) REVIEWS (optional, free)
