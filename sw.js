@@ -1,5 +1,5 @@
 /* Daily Task Notes: offline support. Change the version number below every time you update the app. */
-const V = 'daily-task-notes-v1';
+const V = 'daily-task-notes-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
